@@ -1,0 +1,865 @@
+/* =====================================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL
+===================================================== */
+
+:root {
+    --background: #090B14;
+    --surface: #111426;
+    --surface-light: #191D33;
+
+    --primary: #A855F7;
+    --primary-dark: #7E22CE;
+    --secondary: #2563EB;
+    --secondary-light: #38BDF8;
+
+    --white: #FFFFFF;
+    --text: #E8EAF6;
+    --text-muted: #9298B5;
+
+    --border: rgba(168, 85, 247, 0.20);
+    --success: #34D399;
+
+    --gradient: linear-gradient(135deg, #A855F7, #6D28D9);
+    --gradient-blue: linear-gradient(135deg, #2563EB, #38BDF8);
+
+    --shadow-purple: 0 0 25px rgba(168, 85, 247, 0.18);
+    --shadow-blue: 0 0 25px rgba(37, 99, 235, 0.18);
+}
+
+
+/* =====================================================
+   2. RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(126, 34, 206, 0.15), transparent 35%),
+        radial-gradient(ellipse at 90% 35%, rgba(37, 99, 235, 0.12), transparent 35%),
+        var(--background);
+
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+
+    /* OCULTAR EL CARET EN ZONAS NO EDITABLES */
+    caret-color: transparent;
+}
+
+/* CONSERVAR EL CARET EN CAMPOS DE TEXTO */
+
+input,
+textarea,
+[contenteditable="true"] {
+    caret-color: auto;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   3. ENCABEZADO
+===================================================== */
+
+.header {
+    width: 100%;
+    min-height: 85px;
+    padding: 0 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(9, 11, 20, 0.75);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    color: var(--white);
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary);
+    text-shadow: 0 0 15px var(--primary);
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+
+    background: var(--success);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--success);
+}
+
+
+/* =====================================================
+   4. CONTENEDOR PRINCIPAL
+===================================================== */
+
+.main-container {
+    width: 84%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   5. PRESENTACIÓN HERO
+===================================================== */
+
+.hero {
+    padding: 85px 0 65px;
+    text-align: center;
+}
+
+.hero-label {
+    color: var(--secondary-light);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    margin: 22px 0;
+
+    color: var(--white);
+    font-size: clamp(2.5rem, 6vw, 4.8rem);
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1.1;
+}
+
+.hero h1 span {
+    display: block;
+
+    background: linear-gradient(90deg, #A855F7, #38BDF8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    max-width: 550px;
+    margin: 0 auto;
+
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   6. SECCIONES
+===================================================== */
+
+.setup-section,
+.scoreboard-section {
+    position: relative;
+
+    padding: 38px;
+    margin-bottom: 70px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(25, 29, 51, 0.95),
+        rgba(14, 17, 32, 0.98)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    box-shadow: var(--shadow-purple);
+}
+
+.section-heading,
+.scoreboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 35px;
+}
+
+.section-number {
+    color: var(--secondary-light);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2,
+.scoreboard-header h2 {
+    margin-top: 10px;
+    color: var(--white);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.section-heading p {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.heading-icon {
+    color: var(--primary);
+    font-size: 2.5rem;
+    text-shadow: 0 0 20px var(--primary);
+}
+
+
+/* =====================================================
+   7. FORMULARIO DE JUGADORES
+===================================================== */
+
+.players-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.player-input-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: 25px;
+
+    background: rgba(9, 11, 20, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+
+    transition: 0.3s ease;
+}
+
+.player-input-card:first-child:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-purple);
+}
+
+.player-input-card:last-child:hover {
+    border-color: var(--secondary);
+    box-shadow: var(--shadow-blue);
+}
+
+.player-number {
+    display: block;
+    float: none;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 22px;
+
+    color: var(--primary);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.4;
+}
+
+.player-input-card:last-child .player-number {
+    color: var(--secondary-light);
+}
+
+.player-input-card label,
+.match-options label {
+    display: block;
+    margin-bottom: 12px;
+
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.player-input-card input,
+.match-options select {
+    width: 100%;
+    height: 50px;
+    padding: 0 15px;
+
+    color: var(--white);
+    background: var(--surface-light);
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 9px;
+
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.player-input-card input:focus,
+.match-options select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.12);
+}
+
+.player-input-card input::placeholder {
+    color: #70758E;
+}
+
+.input-decoration {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+
+    color: rgba(168, 85, 247, 0.10);
+    font-size: 3rem;
+    font-weight: 800;
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   8. MODALIDAD DEL PARTIDO
+===================================================== */
+
+.match-options {
+    max-width: 350px;
+    margin: 28px 0;
+}
+
+.match-options select {
+    cursor: pointer;
+
+    /* FLECHA PERSONALIZADA */
+    appearance: none;
+    -webkit-appearance: none;
+
+    padding-right: 48px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23A855F7' d='M2.2 5.5a.7.7 0 0 1 1-1L8 9.3l4.8-4.8a.7.7 0 0 1 1 1l-5.3 5.3a.7.7 0 0 1-1 0z'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+
+    /* 20 PIXELES DE SEPARACIÓN DEL BORDE DERECHO */
+    background-position: right 20px center;
+    background-size: 16px;
+}
+
+.match-options select option {
+    color: var(--white);
+    background: var(--surface);
+}
+
+
+/* =====================================================
+   9. BOTONES
+===================================================== */
+
+.start-button {
+    width: 100%;
+    min-height: 58px;
+    padding: 15px 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    color: var(--white);
+    background: var(--gradient);
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    box-shadow: 0 5px 25px rgba(168, 85, 247, 0.25);
+
+    transition: 0.3s ease;
+}
+
+.start-button span {
+    font-size: 1.3rem;
+}
+
+.start-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 35px rgba(168, 85, 247, 0.45);
+}
+
+
+/* =====================================================
+   10. MARCADOR
+===================================================== */
+
+.scoreboard-section[hidden] {
+    display: none;
+}
+
+.scoreboard-section {
+    animation: fadeInUp 0.7s;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 15px;
+
+    color: var(--success);
+    background: rgba(52, 211, 153, 0.08);
+
+    border: 1px solid rgba(52, 211, 153, 0.20);
+    border-radius: 30px;
+
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.score-table {
+    overflow: hidden;
+
+    background: rgba(9, 11, 20, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+}
+
+.score-table-header,
+.score-player {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    align-items: center;
+    text-align: center;
+}
+
+.score-table-header {
+    min-height: 55px;
+    padding: 10px 20px;
+
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.03);
+
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.score-player {
+    min-height: 85px;
+    padding: 12px 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+    transition: 0.3s ease;
+}
+
+.score-player.active-player {
+    background: rgba(168, 85, 247, 0.08);
+}
+
+.score-player strong {
+    color: var(--white);
+    font-size: 1.6rem;
+}
+
+.score-player .current-points {
+    color: var(--primary);
+    font-size: 2rem;
+    text-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+}
+
+#playerTwoRow .current-points {
+    color: var(--secondary-light);
+    text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+.score-player-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    text-align: left;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.serve-indicator {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+
+    background: transparent;
+    border-radius: 50%;
+}
+
+.serve-indicator.serving {
+    background: var(--success);
+    box-shadow: 0 0 12px var(--success);
+}
+
+
+/* =====================================================
+   11. HISTORIAL DE SETS
+===================================================== */
+
+.sets-history {
+    margin-top: 30px;
+    padding: 25px;
+
+    background: rgba(9, 11, 20, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 13px;
+}
+
+.sets-history h3,
+.point-controls h3 {
+    margin-bottom: 20px;
+
+    color: var(--white);
+    font-size: 1rem;
+}
+
+.sets-history p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.set-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 13px 5px;
+
+    color: var(--text);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.9rem;
+}
+
+.set-history-item strong {
+    color: var(--secondary-light);
+}
+
+
+/* =====================================================
+   12. CONTROLES DE PUNTUACIÓN
+===================================================== */
+
+.point-controls {
+    margin-top: 35px;
+}
+
+.point-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.point-button {
+    min-height: 65px;
+    padding: 15px;
+
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    transition: 0.3s ease;
+}
+
+.purple-button {
+    background: var(--gradient);
+    box-shadow: var(--shadow-purple);
+}
+
+.blue-button {
+    background: var(--gradient-blue);
+    box-shadow: var(--shadow-blue);
+}
+
+.point-button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
+
+.point-button:active {
+    transform: scale(0.97);
+}
+
+.point-button:disabled,
+.secondary-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =====================================================
+   13. ACCIONES DEL PARTIDO
+===================================================== */
+
+.match-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.secondary-button {
+    padding: 12px 18px;
+
+    color: var(--text-muted);
+    background: transparent;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+
+    font-size: 0.78rem;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.secondary-button:hover {
+    color: var(--white);
+    border-color: var(--primary);
+    background: rgba(168, 85, 247, 0.08);
+}
+
+/* BOTÓN PARA TERMINAR EL PARTIDO */
+
+.finish-button {
+    color: #FCA5A5;
+    border-color: rgba(248, 113, 113, 0.35);
+}
+
+.finish-button:hover {
+    color: var(--white);
+    border-color: #EF4444;
+    background: rgba(239, 68, 68, 0.12);
+}
+
+
+/* =====================================================
+   14. PIE DE PÁGINA
+===================================================== */
+
+.footer {
+    min-height: 90px;
+    padding: 25px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer p,
+.footer span {
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.footer-credit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* =====================================================
+   15. ANIMACIONES
+===================================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   16. RESPONSIVE - TABLETS
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .main-container {
+        width: 90%;
+    }
+
+    .header {
+        padding: 0 5%;
+    }
+
+    .setup-section,
+    .scoreboard-section {
+        padding: 28px;
+    }
+
+    .score-table-header,
+    .score-player {
+        grid-template-columns: 1.8fr repeat(3, 1fr);
+    }
+
+}
+
+
+/* =====================================================
+   17. RESPONSIVE - CELULARES
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .header {
+        min-height: 70px;
+    }
+
+    .logo {
+        font-size: 1.4rem;
+    }
+
+    .header-status {
+        font-size: 0.55rem;
+        letter-spacing: 1px;
+    }
+
+    .main-container {
+        width: 92%;
+    }
+
+    .hero {
+        padding: 65px 0 45px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .hero p {
+        font-size: 0.88rem;
+    }
+
+    .players-form {
+        grid-template-columns: 1fr;
+    }
+
+    .setup-section,
+    .scoreboard-section {
+        padding: 20px 15px;
+        border-radius: 15px;
+    }
+
+    .section-heading h2,
+    .scoreboard-header h2 {
+        font-size: 1.35rem;
+    }
+
+    .section-heading p {
+        font-size: 0.78rem;
+    }
+
+    .score-table-header,
+    .score-player {
+        grid-template-columns: 1.7fr repeat(3, 0.8fr);
+        padding: 10px 8px;
+    }
+
+    .score-table-header {
+        font-size: 0.56rem;
+        letter-spacing: 0;
+    }
+
+    .score-player-name {
+        gap: 6px;
+        font-size: 0.72rem;
+        overflow-wrap: anywhere;
+    }
+
+    .score-player strong {
+        font-size: 1.2rem;
+    }
+
+    .score-player .current-points {
+        font-size: 1.5rem;
+    }
+
+    .point-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .point-button {
+        min-height: 55px;
+        font-size: 0.72rem;
+    }
+
+    .match-actions {
+        flex-direction: column;
+    }
+
+    .secondary-button {
+        width: 100%;
+    }
+
+    .footer {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer-credit {
+        justify-content: center;
+    }
+
+    .live-indicator {
+        font-size: 0.58rem;
+        padding: 8px 10px;
+    }
+
+}

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <meta name="description" content="Marcador interactivo de tenis. Registra jugadores y controla cada partido.">
+
+        <title>COURTX | Marcador de tenis</title>
+
+        <!-- FUENTE -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+        <!-- ANIMATE.CSS -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+        <!-- SWEETALERT2 -->
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+        <!-- ESTILOS -->
+        <link rel="stylesheet" href="./css/styles.css">
+    </head>
+
+    <body>
+
+        <!-- =====================================================
+            ENCABEZADO
+        ====================================================== -->
+
+        <header class="header">
+
+            <a href="#" class="logo" aria-label="COURTX, inicio">
+                COURT<span>X</span>
+            </a>
+
+            <p class="header-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                MARCADOR DE TENIS
+            </p>
+
+        </header>
+
+
+        <!-- =====================================================
+            CONTENIDO PRINCIPAL
+        ====================================================== -->
+
+        <main class="main-container">
+
+            <!-- PRESENTACIÓN -->
+
+            <section class="hero" aria-labelledby="mainTitle">
+
+                <span class="hero-label">EL JUEGO COMIENZA AQUÍ</span>
+
+                <h1 id="mainTitle">
+                    TU CANCHA.
+                    <span>TU PARTIDO.</span>
+                </h1>
+
+                <p>
+                    Registra a los jugadores, controla cada punto
+                    y lleva el marcador de tu partido.
+                </p>
+
+            </section>
+
+
+            <!-- =================================================
+                CONFIGURACIÓN DEL PARTIDO
+            ================================================== -->
+
+            <section class="setup-section" id="setupSection">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-number">01 / CONFIGURACIÓN</span>
+                        <h2>Prepara el partido</h2>
+                        <p>Registra a los protagonistas del encuentro.</p>
+                    </div>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M12 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0m0 11a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0m-7.5.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1M5 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0M8 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/>
+                        <path d="M12 7a4 4 0 0 1-3.937 4c-.537.813-1.02 1.515-1.181 1.677a1.102 1.102 0 0 1-1.56-1.559c.1-.098.396-.314.795-.588A4 4 0 0 1 8 3a4 4 0 0 1 4 4m-1 0a3 3 0 1 0-3.891 2.865c.667-.44 1.396-.91 1.955-1.268.224-.144.483.115.34.34l-.62.96A3 3 0 0 0 11 7"/>
+                        <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/>
+                    </svg>
+
+                </div>
+
+
+                <form id="matchForm">
+
+                    <div class="players-form">
+
+                        <!-- JUGADOR 1 -->
+
+                        <div class="player-input-card">
+
+                            <div class="player-number">PLAYER 01</div>
+
+                            <label for="playerOne">
+                                Nombre del jugador 1
+                            </label>
+
+                            <input
+                                type="text"
+                                id="playerOne"
+                                placeholder="Ej. Carlos Rodríguez"
+                                maxlength="25"
+                                autocomplete="off"
+                                required
+                            >
+
+                            <span class="input-decoration">01</span>
+
+                        </div>
+
+
+                        <!-- JUGADOR 2 -->
+
+                        <div class="player-input-card">
+
+                            <div class="player-number">PLAYER 02</div>
+
+                            <label for="playerTwo">
+                                Nombre del jugador 2
+                            </label>
+
+                            <input
+                                type="text"
+                                id="playerTwo"
+                                placeholder="Ej. Daniel Martínez"
+                                maxlength="25"
+                                autocomplete="off"
+                                required
+                            >
+
+                            <span class="input-decoration">02</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MODALIDAD -->
+
+                    <div class="match-options">
+
+                        <label for="matchFormat">
+                            Modalidad del partido
+                        </label>
+
+                        <select id="matchFormat">
+
+                            <option value="3">
+                                Mejor de 3 sets
+                            </option>
+
+                            <option value="5">
+                                Mejor de 5 sets
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- INICIAR -->
+
+                    <button type="submit" class="start-button">
+
+                        INICIAR PARTIDO
+
+                        <span>→</span>
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- =================================================
+                MARCADOR DEL PARTIDO
+            ================================================== -->
+
+            <section
+                class="scoreboard-section"
+                id="scoreboardSection"
+                aria-labelledby="scoreboardTitle"
+                hidden>
+
+                <header class="scoreboard-header">
+
+                    <div>
+                        <span class="section-number">02 / PARTIDO EN VIVO</span>
+                        <h2 id="scoreboardTitle">Marcador en vivo</h2>
+                    </div>
+
+                    <p class="live-indicator">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        EN JUEGO
+                    </p>
+
+                </header>
+
+
+                <!-- TABLA DE RESULTADOS -->
+
+                <div class="score-table" role="table" aria-label="Marcador del partido">
+
+                    <div class="score-table-header" role="row">
+                        <span role="columnheader">JUGADOR</span>
+                        <span role="columnheader">SETS</span>
+                        <span role="columnheader">JUEGOS</span>
+                        <span role="columnheader">PUNTOS</span>
+                    </div>
+
+
+                    <!-- JUGADOR 1 -->
+
+                    <div class="score-player" id="playerOneRow" role="row">
+
+                        <div class="score-player-name" role="cell">
+                            <span class="serve-indicator" id="serveOne" aria-label="Turno de saque"></span>
+                            <span id="playerOneName">Jugador 1</span>
+                        </div>
+
+                        <strong id="playerOneSets" role="cell">0</strong>
+                        <strong id="playerOneGames" role="cell">0</strong>
+                        <strong class="current-points" id="playerOnePoints" role="cell">0</strong>
+
+                    </div>
+
+
+                    <!-- JUGADOR 2 -->
+
+                    <div class="score-player" id="playerTwoRow" role="row">
+
+                        <div class="score-player-name" role="cell">
+                            <span class="serve-indicator" id="serveTwo" aria-label="Turno de saque"></span>
+                            <span id="playerTwoName">Jugador 2</span>
+                        </div>
+
+                        <strong id="playerTwoSets" role="cell">0</strong>
+                        <strong id="playerTwoGames" role="cell">0</strong>
+                        <strong class="current-points" id="playerTwoPoints" role="cell">0</strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HISTORIAL DE SETS -->
+
+                <section class="sets-history" aria-labelledby="historyTitle">
+
+                    <h3 id="historyTitle">Historial de sets</h3>
+
+                    <div id="setsHistory" aria-live="polite">
+                        <p>El partido todavía no tiene sets finalizados.</p>
+                    </div>
+
+                </section>
+
+
+                <!-- CONTROLES DE PUNTUACIÓN -->
+
+                <section class="point-controls" aria-labelledby="pointControlsTitle">
+
+                    <h3 id="pointControlsTitle">Registrar punto</h3>
+
+                    <div class="point-buttons">
+
+                        <button
+                            type="button"
+                            id="pointOneButton"
+                            class="point-button purple-button">
+                            + PUNTO JUGADOR 1
+                        </button>
+
+                        <button
+                            type="button"
+                            id="pointTwoButton"
+                            class="point-button blue-button">
+                            + PUNTO JUGADOR 2
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ACCIONES DEL PARTIDO -->
+
+                <nav class="match-actions" aria-label="Acciones del partido">
+
+                    <button type="button" id="finishMatchButton" class="secondary-button finish-button">
+                        Terminar partido
+                    </button>
+
+                    <button type="button" id="undoButton" class="secondary-button">
+                        ↶ Corregir último punto
+                    </button>
+
+                    <button type="button" id="resetButton" class="secondary-button">
+                        Reiniciar partido
+                    </button>
+
+                    <button type="button" id="newMatchButton" class="secondary-button">
+                        Nuevo partido
+                    </button>
+
+                </nav>
+
+            </section>
+
+        </main>
+
+
+        <!-- =====================================================
+            PIE DE PÁGINA
+        ====================================================== -->
+
+        <footer class="footer">
+
+            <p>COURTX © 2026 · TODOS LOS DERECHOS RESERVADOS.</p>
+
+            <p class="footer-credit">
+
+                DESARROLLADO POR CAROLINA FLOREZ
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true">
+
+                    <path d="M12 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0m0 11a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0m-7.5.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1M5 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0M8 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/>
+                    <path d="M12 7a4 4 0 0 1-3.937 4c-.537.813-1.02 1.515-1.181 1.677a1.102 1.102 0 0 1-1.56-1.559c.1-.098.396-.314.795-.588A4 4 0 0 1 8 3a4 4 0 0 1 4 4m-1 0a3 3 0 1 0-3.891 2.865c.667-.44 1.396-.91 1.955-1.268.224-.144.483.115.34.34l-.62.96A3 3 0 0 0 11 7"/>
+                    <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/>
+
+                </svg>
+
+            </p>
+
+        </footer>
+
+
+        <!-- JAVASCRIPT -->
+
+        <script src="./js/app.js"></script>
+
+    </body>
+</html>
+
