@@ -1,0 +1,266 @@
+{
+  "prendas": [
+    {
+      "id": 1,
+      "nombre": "Blusa floral",
+      "descripcion": "Blusa ligera con estampado floral y mangas cortas.",
+      "categoria": "Blusas",
+      "talla": "M",
+      "estado": "Como nueva",
+      "precio": 12000,
+      "cantidad": 4,
+      "imagen": "../img/blusa_floral.jpeg",
+      "visible": true
+    },
+    {
+      "id": 2,
+      "nombre": "Blusa básica blanca",
+      "descripcion": "Blusa blanca básica, cómoda y fácil de combinar.",
+      "categoria": "Blusas",
+      "talla": "S",
+      "estado": "Nuevo",
+      "precio": 9000,
+      "cantidad": 5,
+      "imagen": "../img/blusa_blanca.jpeg",
+      "visible": true
+    },
+    {
+      "id": 3,
+      "nombre": "Blusa manga larga",
+      "descripcion": "Blusa de manga larga ideal para diferentes ocasiones.",
+      "categoria": "Blusas",
+      "talla": "L",
+      "estado": "Buen estado",
+      "precio": 15000,
+      "cantidad": 2,
+      "imagen": "../img/blusa_manga_larga.jpeg",
+      "visible": true
+    },
+    {
+      "id": 4,
+      "nombre": "Vestido casual",
+      "descripcion": "Vestido casual y cómodo para usar durante el día.",
+      "categoria": "Vestidos",
+      "talla": "M",
+      "estado": "Como nuevo",
+      "precio": 18000,
+      "cantidad": 3,
+      "imagen": "../img/vestido_casual.jpeg",
+      "visible": true
+    },
+    {
+      "id": 5,
+      "nombre": "Vestido floral",
+      "descripcion": "Vestido con estampado floral y diseño femenino.",
+      "categoria": "Vestidos",
+      "talla": "S",
+      "estado": "Nuevo",
+      "precio": 20000,
+      "cantidad": 2,
+      "imagen": "../img/vestido_floral.jpeg",
+      "visible": true
+    },
+    {
+      "id": 6,
+      "nombre": "Vestido corto",
+      "descripcion": "Vestido corto de estilo casual y diseño versátil.",
+      "categoria": "Vestidos",
+      "talla": "XL",
+      "estado": "Buen estado",
+      "precio": 16000,
+      "cantidad": 4,
+      "imagen": "../img/vestido_corto.jpeg",
+      "visible": true
+    },
+    {
+      "id": 7,
+      "nombre": "Jean clásico",
+      "descripcion": "Jean clásico de corte recto, cómodo y versátil.",
+      "categoria": "Pantalones",
+      "talla": "L",
+      "estado": "Como nuevo",
+      "precio": 20000,
+      "cantidad": 3,
+      "imagen": "../img/jean_clasico.jpeg",
+      "visible": true
+    },
+    {
+      "id": 8,
+      "nombre": "Pantalón negro",
+      "descripcion": "Pantalón negro de estilo casual para diferentes combinaciones.",
+      "categoria": "Pantalones",
+      "talla": "M",
+      "estado": "Buen estado",
+      "precio": 17000,
+      "cantidad": 2,
+      "imagen": "../img/pantalon_negro.jpeg",
+      "visible": true
+    },
+    {
+      "id": 9,
+      "nombre": "Pantalón deportivo",
+      "descripcion": "Pantalón deportivo ligero y cómodo para el día a día.",
+      "categoria": "Pantalones",
+      "talla": "XL",
+      "estado": "Nuevo",
+      "precio": 13000,
+      "cantidad": 5,
+      "imagen": "../img/pantalon_deportivo.jpg",
+      "visible": true
+    },
+    {
+      "id": 10,
+      "nombre": "Camisa blanca",
+      "descripcion": "Camisa blanca de diseño sencillo y elegante.",
+      "categoria": "Camisas",
+      "talla": "S",
+      "estado": "Como nueva",
+      "precio": 12000,
+      "cantidad": 4,
+      "imagen": "../img/camisa_blanca.jpeg",
+      "visible": true
+    },
+    {
+      "id": 11,
+      "nombre": "Camisa de cuadros",
+      "descripcion": "Camisa de cuadros con estilo casual y cómodo.",
+      "categoria": "Camisas",
+      "talla": "L",
+      "estado": "Buen estado",
+      "precio": 16000,
+      "cantidad": 3,
+      "imagen": "../img/camisa_cuadros.jpeg",
+      "visible": true
+    },
+    {
+      "id": 12,
+      "nombre": "Camisa de botones",
+      "descripcion": "Camisa de botones ideal para combinar con diferentes prendas.",
+      "categoria": "Camisas",
+      "talla": "M",
+      "estado": "Nuevo",
+      "precio": 14000,
+      "cantidad": 2,
+      "imagen": "../img/camisa_botones.jpeg",
+      "visible": true
+    },
+    {
+      "id": 13,
+      "nombre": "Falda plisada",
+      "descripcion": "Falda plisada de estilo casual y diseño ligero.",
+      "categoria": "Faldas",
+      "talla": "M",
+      "estado": "Como nueva",
+      "precio": 15000,
+      "cantidad": 3,
+      "imagen": "../img/falda_plisada.jpeg",
+      "visible": true
+    },
+    {
+      "id": 14,
+      "nombre": "Falda corta",
+      "descripcion": "Falda corta de estilo juvenil y fácil de combinar.",
+      "categoria": "Faldas",
+      "talla": "XS",
+      "estado": "Buen estado",
+      "precio": 10000,
+      "cantidad": 4,
+      "imagen": "../img/falda_corta.jpeg",
+      "visible": true
+    },
+    {
+      "id": 15,
+      "nombre": "Falda larga",
+      "descripcion": "Falda larga de diseño cómodo y estilo versátil.",
+      "categoria": "Faldas",
+      "talla": "XL",
+      "estado": "Nuevo",
+      "precio": 18000,
+      "cantidad": 2,
+      "imagen": "../img/falda_larga.jpeg",
+      "visible": true
+    }
+  ],
+  "anuncios": [
+    {
+      "titulo": "Nueva colección: Esencia Floral",
+      "texto": "Descubre nuestra nueva colección, prendas llenas de color, delicadeza y estilo para acompañarte en cada momento.",
+      "tipo": "banner",
+      "imagen": "../img/anuncio_coleccion.jpg",
+      "textoBoton": "Descubrir colección",
+      "enlace": "#products-grid",
+      "activo": true,
+      "id": 1
+    },
+    {
+      "titulo": "¡Renueva tu estilo!",
+      "texto": "Aprovecha nuestra promoción especial del 20% de descuento en prendas seleccionadas. ¡No dejes pasar esta oportunidad!",
+      "tipo": "tarjeta",
+      "imagen": "../img/anuncio_promocion.jpg",
+      "textoBoton": "Ver promociones",
+      "enlace": "#products-grid",
+      "activo": true,
+      "id": 2
+    },
+    {
+      "titulo": "¡Llegaron nuevas prendas!",
+      "texto": "Tenemos nuevos estilos disponibles para ti. Explora las últimas incorporaciones y encuentra tus favoritos.",
+      "tipo": "franja",
+      "imagen": "../img/anuncio_novedad.jpg",
+      "textoBoton": "Explorar novedades",
+      "enlace": "#products-grid",
+      "activo": true,
+      "id": 3
+    },
+    {
+      "titulo": "Celebra tu esencia",
+      "texto": "Esta semana celebramos tu autenticidad, tu fuerza y tu estilo. Encuentra prendas especiales para expresar quién eres.",
+      "tipo": "tarjeta",
+      "imagen": "../img/anuncio_evento.jpg",
+      "textoBoton": "Encuentra tu estilo",
+      "enlace": "#products-grid",
+      "activo": true,
+      "id": 4
+    },
+    {
+      "titulo": "Tu próximo look favorito",
+      "texto": "Combina tus prendas favoritas y crea un estilo único. Tenemos opciones para cada ocasión y personalidad.",
+      "tipo": "franja",
+      "imagen": "../img/anuncio_campaña.jpg",
+      "textoBoton": "Ver catálogo",
+      "enlace": "#products-grid",
+      "activo": true,
+      "id": 5
+    }
+  ],
+  "donaciones": [
+    {
+      "nombre": "caro",
+      "telefono": "3016262456",
+      "correo": "correo@correo",
+      "fecha": "2026-11-26",
+      "hora": "15:00",
+      "modalidad": "Entrega en tienda",
+      "direccion": "",
+      "cantidad": 5,
+      "observaciones": "ffffffffffffffff",
+      "estado": "Pendiente",
+      "fechaSolicitud": "2026-11-25T12:49:43.205Z",
+      "id": 1
+    },
+    {
+      "nombre": "caro",
+      "telefono": "3016262456",
+      "correo": "correo@correo",
+      "fecha": "2026-11-25",
+      "hora": "14:03",
+      "modalidad": "Recogida a domicilio",
+      "direccion": "medellin",
+      "cantidad": 2,
+      "observaciones": ".....",
+      "estado": "Pendiente",
+      "fechaSolicitud": "2026-11-25T17:01:12.999Z",
+      "id": 2
+    }
+  ]
+}

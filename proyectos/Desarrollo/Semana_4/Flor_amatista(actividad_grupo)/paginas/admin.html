@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Flor de Amatista | Administración</title>
+
+        <!-- FUENTE POPPINS -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+        <!-- TAILWIND CSS -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="../js/tailwind_config.js"></script>
+
+        <!-- ANIMATE.CSS -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+        <!-- BOOTSTRAP ICONS: SOLO ICONOS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+        <!-- ESTILOS PROPIOS -->
+        <link rel="stylesheet" href="../css/styles_admin.css">
+
+        <!-- SWEETALERT2 -->
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </head>
+
+    <body data-page="admin">
+
+    <div class="dashboard flex min-h-screen">
+
+        <!-- =========================================
+            MENU LATERAL
+        ========================================== -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <img src="../img/logo.jpeg" alt="Logo Flor de Amatista">
+
+                <div class="brand-info">
+                    <h2>Flor de Amatista</h2>
+                    <span>GESTIÓN CIRCULAR</span>
+                </div>
+            </div>
+
+            <!-- PERFIL ADMINISTRADOR -->
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+
+                <div class="admin-info">
+                    <strong>Administrador</strong>
+                    <span>Sede Barrio Antiguo</span>
+                </div>
+            </div>
+
+            <!-- NAVEGACIÓN -->
+            <nav class="navigation">
+
+                <a href="#inicio" class="nav-link active">
+                    <i class="bi bi-grid"></i>
+                    <span>Panel Principal</span>
+                </a>
+
+                <a href="#catalogo" class="nav-link">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Inventario Textil</span>
+                </a>
+
+                <a href="#anuncios" class="nav-link">
+                    <i class="bi bi-heart"></i>
+                    <span>Anuncios de la Tienda</span>
+                </a>
+
+                <a href="#voluntariado" class="nav-link">
+                    <i class="bi bi-people"></i>
+                    <span>Donaciones</span>
+                </a>
+
+                <a href="#estadisticas" class="nav-link">
+                    <i class="bi bi-bar-chart-line"></i>
+                    <span>Métricas Circulares</span>
+                </a>
+
+            </nav>
+
+            <!-- VOLVER A LA TIENDA -->
+            <a href="../index.html" class="back-link">
+                <i class="bi bi-arrow-left"></i>
+                Volver a la Tienda
+            </a>
+
+        </aside>
+
+
+        <!-- =========================================
+            CONTENIDO PRINCIPAL
+        ========================================== -->
+
+        <main class="main-content" id="inicio">
+
+            <!-- BARRA SUPERIOR -->
+            <header class="topbar">
+
+                <div class="breadcrumb">
+                    <i class="bi bi-house"></i>
+                    <span>Panel Administrativo</span>
+                    <span>•</span>
+                    <span>Flor de Amatista</span>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-button" aria-label="Notificaciones">
+                        <i class="bi bi-bell"></i>
+                    </button>
+
+                    <div class="profile-dropdown">
+
+                    <button class="profile-toggle" id="profile-toggle" type="button" aria-label="Abrir menú de perfil">
+                        <div class="user-avatar">A</div>
+                    </button>
+
+                    <div class="profile-menu" id="profile-menu" hidden>
+
+                        <div class="profile-menu-header">
+                            <strong id="profile-name">Administrador</strong>
+                            <span id="profile-email">admin@amatista.test</span>
+                        </div>
+
+                        <button type="button" id="change-name">
+                            <i class="bi bi-person"></i>
+                            Cambiar nombre
+                        </button>
+
+                        <button type="button" id="change-password">
+                            <i class="bi bi-lock"></i>
+                            Cambiar contraseña
+                        </button>
+
+                        <button type="button" id="logout" class="logout-option">
+                            <i class="bi bi-box-arrow-right"></i>
+                            Cerrar sesión
+                        </button>
+
+                    </div>
+
+                </div>
+                </div>
+
+            </header>
+
+
+            <!-- =========================================
+                BIENVENIDA
+            ========================================== -->
+
+            <section class="welcome-panel animate__animated animate__fadeIn">
+
+                <div class="welcome-info">
+
+                    <h1>Panel de Gestión y Control del Catálogo</h1>
+
+                    <span class="status">
+                        <i class="bi bi-circle-fill"></i>
+                        Modo Administrador Activo
+                    </span>
+
+                    <p>
+                        Administra las prendas, existencias y publicaciones
+                        de Flor de Amatista.
+                    </p>
+
+                </div>
+
+                <div class="welcome-actions">
+
+                    <button class="btn btn-light" id="download-report">
+                        <i class="bi bi-download"></i>
+                        Descargar Reporte
+                    </button>
+
+                    <button class="btn btn-primary" id="publish-changes">
+                        <i class="bi bi-arrow-repeat"></i>
+                        Actualizar Catálogo
+                    </button>
+
+                    <button class="btn btn-primary" id="register-product">
+                        <i class="bi bi-plus-circle"></i>
+                        Registrar Nueva Prenda
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                ESTADÍSTICAS
+            ========================================== -->
+
+            <section class="statistics" id="estadisticas">
+
+                <article class="stat-card animate__animated animate__fadeInUp">
+
+                    <div class="stat-heading">
+                        <span>PRENDAS EN CATÁLOGO</span>
+                        <i class="bi bi-bag-heart"></i>
+                    </div>
+
+                    <h2 id="total-products">0</h2>
+
+                    <p>
+                        Prendas registradas en el inventario.
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card animate__animated animate__fadeInUp">
+
+                    <div class="stat-heading">
+                        <span>UNIDADES DISPONIBLES</span>
+                        <i class="bi bi-box2-heart"></i>
+                    </div>
+
+                    <h2 id="total-stock">0</h2>
+
+                    <p>
+                        Unidades disponibles en inventario.
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card animate__animated animate__fadeInUp">
+
+                    <div class="stat-heading">
+                        <span>VALOR DEL INVENTARIO</span>
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+
+                    <h2 id="total-value">$0</h2>
+
+                    <p>
+                        Valor total de las prendas registradas.
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card animate__animated animate__fadeInUp">
+
+                    <div class="stat-heading">
+                        <span>PRENDAS PUBLICADAS</span>
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <h2 id="published-products">0</h2>
+
+                    <p>
+                        Prendas visibles en la tienda.
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- =========================================
+                ANUNCIOS
+            ========================================== -->
+
+            <section class="announcement" id="anuncios">
+
+                <!-- ENCABEZADO -->
+                <div class="announcement-heading">
+
+                    <div class="announcement-title">
+
+                        <div class="announcement-icon">
+                            <i class="bi bi-megaphone"></i>
+                        </div>
+
+                        <div>
+                            <h2>Anuncios de la tienda</h2>
+                            <p>Administra las campañas y mensajes destacados.</p>
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="add-announcement">
+                        <i class="bi bi-plus-circle"></i>
+                        Añadir anuncio
+                    </button>
+
+                </div>
+
+
+                <!-- FORMULARIO DESPLEGABLE -->
+                <div class="announcement-editor" id="announcement-editor" hidden>
+
+                    <div class="announcement-editor-heading">
+                        <h3 id="announcement-form-title">Crear nuevo anuncio</h3>
+
+                        <button type="button" id="close-announcement" class="announcement-close">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+
+                    <form class="announcement-form" id="announcement-form">
+
+                        <input type="hidden" id="announcement-id">
+
+                        <div class="form-group">
+                            <label for="announcement-title">Título del anuncio</label>
+                            <input
+                                type="text"
+                                id="announcement-title"
+                                placeholder="Ej: ¡Renueva tu armario!"
+                                maxlength="80"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="announcement-type">Tipo de presentación</label>
+                            <select id="announcement-type" required>
+                                <option value="banner">Banner</option>
+                                <option value="tarjeta">Tarjeta</option>
+                                <option value="franja">Franja</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="announcement-text">Descripción</label>
+                            <textarea
+                                id="announcement-text"
+                                placeholder="Escribe el mensaje del anuncio..."
+                                maxlength="300"
+                                rows="3"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="announcement-image">Imagen del anuncio</label>
+                            <input
+                                type="text"
+                                id="announcement-image"
+                                placeholder="Ej: ../img/anuncio.jpg"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="announcement-button">Texto del botón</label>
+                            <input
+                                type="text"
+                                id="announcement-button"
+                                placeholder="Ej: Ver colección"
+                                maxlength="30"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="announcement-link">Enlace del botón</label>
+                            <input
+                                type="text"
+                                id="announcement-link"
+                                placeholder="Ej: #catalogo"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="announcement-active">Estado</label>
+                            <select id="announcement-active">
+                                <option value="true">Activo</option>
+                                <option value="false">Inactivo</option>
+                            </select>
+                        </div>
+
+                        <div class="announcement-actions">
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i>
+                                Guardar anuncio
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn"
+                                id="cancel-announcement"
+                            >
+                                Cancelar
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <div class="announcement-preview-container">
+                        <h3>Vista previa</h3>
+
+                        <div class="announcement-preview" id="announcement-preview">
+                            Completa el formulario para visualizar tu anuncio.
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- LISTADO -->
+                <div class="announcement-list-container">
+
+                    <div id="announcement-list">
+                        <!-- Los anuncios se cargarán desde la API -->
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                CATÁLOGO DE PRENDAS
+            ========================================== -->
+
+            <section class="catalog" id="catalogo">
+
+                <div class="catalog-header">
+
+                    <div class="catalog-info">
+
+                        <h2>Catálogo Circular Activo</h2>
+
+                        <p>
+                            Administra las prendas, precios, cantidades,
+                            estados y visibilidad de la tienda.
+                        </p>
+
+                    </div>
+
+
+                    <!-- BÚSQUEDA Y FILTROS -->
+                    <div class="catalog-filters">
+
+                        <div class="search-box">
+
+                            <i class="bi bi-search"></i>
+
+                            <input
+                                type="search"
+                                id="search-product"
+                                placeholder="Buscar por nombre o descripción..."
+                            >
+
+                        </div>
+
+
+                        <select id="filter-category">
+
+                            <option value="">Todas las categorías</option>
+
+                            <option value="Blusas">Blusas</option>
+
+                            <option value="Vestidos">Vestidos</option>
+
+                            <option value="Pantalones">Pantalones</option>
+
+                            <option value="Camisas">Camisas</option>
+
+                            <option value="Faldas">Faldas</option>
+
+                        </select>
+
+
+                        <select id="filter-status">
+
+                            <option value="">Todos los estados</option>
+
+                            <option value="Publicado">Publicado</option>
+
+                            <option value="Oculto">Oculto</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABLA -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>PRENDA / DETALLE</th>
+                                <th>ID</th>
+                                <th>CATEGORÍA</th>
+                                <th>TALLA</th>
+                                <th>ESTADO FÍSICO</th>
+                                <th>PRECIO (COP)</th>
+                                <th>STOCK</th>
+                                <th>ESTADO WEB</th>
+                                <th>ACCIONES</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="product-table">
+                            <!-- LAS PRENDAS SE CARGAN DESDE LA API -->
+                        </tbody>
+
+                    </table>
+
+
+                    <p class="empty-message" id="empty-message">
+                        No se encontraron prendas.
+                    </p>
+
+                </div>
+
+
+                <!-- PIE DEL CATÁLOGO -->
+                <div class="catalog-footer">
+
+                    <span id="product-count">
+                        Cargando prendas...
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                FORMULARIO DE REGISTRO Y EDICIÓN
+            ========================================== -->
+
+            <section
+                id="product-modal"
+                class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50 p-4"
+            >
+
+                <div class="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl">
+
+                    <div class="mb-6 flex items-center justify-between">
+
+                        <h2 id="modal-title" class="text-2xl font-bold">
+                            Registrar Nueva Prenda
+                        </h2>
+
+                        <button
+                            type="button"
+                            id="close-modal"
+                            class="text-2xl text-gray-500"
+                            aria-label="Cerrar formulario"
+                        >
+                            &times;
+                        </button>
+
+                    </div>
+
+
+                    <form id="product-form">
+
+                        <input type="hidden" id="product-id">
+
+
+                        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+
+                            <!-- NOMBRE -->
+                            <div class="form-group">
+
+                                <label for="product-name">
+                                    Nombre de la prenda
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="product-name"
+                                    name="nombre"
+                                    required
+                                    minlength="3"
+                                    maxlength="80"
+                                >
+
+                            </div>
+
+
+                            <!-- CATEGORÍA -->
+                            <div class="form-group">
+
+                                <label for="product-category">
+                                    Categoría
+                                </label>
+
+                                <select
+                                    id="product-category"
+                                    name="categoria"
+                                    required
+                                >
+
+                                    <option value="">Seleccionar categoría</option>
+
+                                    <option value="Blusas">Blusas</option>
+
+                                    <option value="Vestidos">Vestidos</option>
+
+                                    <option value="Pantalones">Pantalones</option>
+
+                                    <option value="Camisas">Camisas</option>
+
+                                    <option value="Faldas">Faldas</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- DESCRIPCIÓN -->
+                            <div class="form-group md:col-span-2">
+
+                                <label for="product-description">
+                                    Descripción
+                                </label>
+
+                                <textarea
+                                    id="product-description"
+                                    name="descripcion"
+                                    rows="3"
+                                    required
+                                    maxlength="300"
+                                ></textarea>
+
+                            </div>
+
+
+                            <!-- TALLA -->
+                            <div class="form-group">
+
+                                <label for="product-size">
+                                    Talla
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="product-size"
+                                    name="talla"
+                                    required
+                                    maxlength="15"
+                                    placeholder="Ejemplo: M"
+                                >
+
+                            </div>
+
+
+                            <!-- ESTADO FÍSICO -->
+                            <div class="form-group">
+
+                                <label for="product-condition">
+                                    Estado físico
+                                </label>
+
+                                <select
+                                    id="product-condition"
+                                    name="estado"
+                                    required
+                                >
+
+                                    <option value="">Seleccionar estado</option>
+
+                                    <option value="Nuevo">Nuevo</option>
+
+                                    <option value="Como nueva">Como nueva</option>
+
+                                    <option value="Buen estado">Buen estado</option>
+
+                                    <option value="Usado">Usado</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- PRECIO -->
+                            <div class="form-group">
+
+                                <label for="product-price">
+                                    Precio (COP)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="product-price"
+                                    name="precio"
+                                    min="1000"
+                                    max="20000"
+                                    step="1000"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- CANTIDAD -->
+                            <div class="form-group">
+
+                                <label for="product-quantity">
+                                    Cantidad disponible
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="product-quantity"
+                                    name="cantidad"
+                                    min="0"
+                                    step="1"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- IMAGEN -->
+                            <div class="form-group md:col-span-2">
+
+                                <label for="product-image">
+                                    Ruta o URL de la imagen
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="product-image"
+                                    name="imagen"
+                                    placeholder="../img/nombre-imagen.jpg"
+                                >
+
+                            </div>
+
+                            <!-- VISIBILIDAD -->
+                            <div class="form-group md:col-span-2">
+
+                                <label for="product-visible" class="flex items-center gap-2">
+
+                                    <input
+                                        type="checkbox"
+                                        id="product-visible"
+                                        name="visible"
+                                        checked
+                                    >
+
+                                    <span>Mostrar esta prenda en la tienda pública</span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BOTONES -->
+                        <div class="mt-6 flex justify-end gap-3">
+
+                            <button
+                                type="button"
+                                id="cancel-product"
+                                class="btn btn-light"
+                            >
+                                Cancelar
+                            </button>
+
+                            <button
+                                type="submit"
+                                id="save-product"
+                                class="btn btn-primary"
+                            >
+                                Guardar Prenda
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                GESTIÓN DE DONACIONES
+            ========================================== -->
+
+           <section id="voluntariado" class="future-section">
+
+                <div class="donations-header">
+                    <h2>Gestión de Donaciones</h2>
+                    <p>Administra las solicitudes de donación y organiza las entregas de nuestra comunidad.</p>
+                </div>
+
+                <div class="donations-statistics">
+
+                    <article>
+                        <span>Total de solicitudes</span>
+                        <strong id="donations-total">0</strong>
+                    </article>
+
+                    <article>
+                        <span>Pendientes</span>
+                        <strong id="donations-pending">0</strong>
+                    </article>
+
+                    <article>
+                        <span>Confirmadas</span>
+                        <strong id="donations-confirmed">0</strong>
+                    </article>
+
+                    <article>
+                        <span>Completadas</span>
+                        <strong id="donations-completed">0</strong>
+                    </article>
+
+                </div>
+
+                <div class="donations-filters">
+
+                    <input
+                        type="search"
+                        id="search-donations"
+                        placeholder="Buscar por nombre, celular o correo..."
+                    >
+
+                    <select id="filter-donations">
+                        <option value="">Todos los estados</option>
+                        <option value="Pendiente">Pendientes</option>
+                        <option value="Confirmada">Confirmadas</option>
+                        <option value="Completada">Completadas</option>
+                        <option value="Cancelada">Canceladas</option>
+                    </select>
+
+                </div>
+
+                <div class="donations-table-container">
+
+                    <table class="donations-table">
+
+                        <thead>
+                            <tr>
+                                <th>Donante</th>
+                                <th>Celular</th>
+                                <th>Correo</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Modalidad</th>
+                                <th>Dirección</th>
+                                <th>Prendas</th>
+                                <th>Observaciones</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="donations-table">
+                            <tr>
+                                <td colspan="10">Cargando solicitudes...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="donations-count">Cargando solicitudes...</p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script type="module" src="../js/admin.js"></script>
+
+    </body>
+</html>
